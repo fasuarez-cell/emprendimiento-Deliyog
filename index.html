@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deliyog - Yogurt Griego Artesanal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c5f4a;
+            --secondary: #f4e4d4;
+            --accent: #e8b86d;
+            --text: #2d3436;
+            --light: #faf9f6;
+            --fresa: #ff6b6b;
+            --mora: #9b59b6;
+            --guanabana: #2ecc71;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--text);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 15px 50px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--secondary) 0%, #fff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(44,95,74,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(232,184,109,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+            animation: float 15s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 30px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            line-height: 1.1;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.2s forwards;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.4s forwards;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 30px rgba(44,95,74,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(44,95,74,0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+
+        /* Products Section */
+        .products {
+            padding: 100px 50px;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            height: 250px;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:nth-child(1) .product-image { background: linear-gradient(135deg, #f4e4d4 0%, #fff 100%); }
+        .product-card:nth-child(2) .product-image { background: linear-gradient(135deg, #ffe0e0 0%, #fff 100%); }
+        .product-card:nth-child(3) .product-image { background: linear-gradient(135deg, #e8d5f2 0%, #fff 100%); }
+        .product-card:nth-child(4) .product-image { background: linear-gradient(135deg, #d4f8d4 0%, #fff 100%); }
+        .product-card:nth-child(5) .product-image { background: linear-gradient(135deg, #f0e6d2 0%, #fff 100%); }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 30px;
+        }
+
+        .product-info h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .add-to-cart {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-to-cart:hover {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* Flavors Section */
+        .flavors {
+            padding: 100px 50px;
+            background: linear-gradient(135deg, #faf9f6 0%, #fff 100%);
+        }
+
+        .flavor-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .flavor-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .flavor-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--color);
+        }
+
+        .flavor-card.fresa { --color: var(--fresa); }
+        .flavor-card.mora { --color: var(--mora); }
+        .flavor-card.guanabana { --color: var(--guanabana); }
+
+        .flavor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .flavor-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--color);
+        }
+
+        .flavor-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        .flavor-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Pavé Section */
+        .pave-section {
+            padding: 100px 50px;
+            background: var(--primary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pave-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+        }
+
+        .pave-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pave-text h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .pave-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .pave-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .pave-features li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pave-features i {
+            color: var(--accent);
+        }
+
+        .pave-image {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 50px;
+            background: white;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+
+        .about p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .values {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .value-item {
+            padding: 30px;
+        }
+
+        .value-item i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .value-item h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 50px;
+            background: var(--secondary);
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 40px;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 20px;
+            text-align: left;
+        }
+
+        .form-group {
+            display: grid;
+            gap: 10px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 15px;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Lato', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 60px 50px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            line-height: 1.8;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .flavor-container,
+            .pave-content,
+            .values,
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">
+            <i class="fas fa-leaf"></i>
+            Deliyog
+        </a>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#sabores">Sabores</a></li>
+            <li><a href="#pave">Postres</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <div class="cart-icon">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count">0</span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Auténtico Yogurt Griego Artesanal</h1>
+            <p>Descubre el sabor cremoso y natural de nuestro yogurt preparado con pasión y los mejores ingredientes locales. Desde el campo hasta tu mesa.</p>
+            <div class="cta-buttons">
+                <a href="#productos" class="btn btn-primary">Ver Productos</a>
+                <a href="#contacto" class="btn btn-secondary">Hacer Pedido</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="productos">
+        <div class="section-title fade-in">
+            <h2>Nuestros Productos</h2>
+            <p>Elaborados con leche fresca y cultivos probióticos naturales</p>
+        </div>
+        
+        <div class="product-grid">
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <i class="fas fa-ice-cream" style="color: var(--primary);"></i>
+                    <span class="product-badge">Más Vendido</span>
+                </div>
+                <div class="product-info">
+                    <h3>Yogurt Griego Natural</h3>
+                    <p>Textura cremosa y sabor auténtico. Alto en proteínas y perfecto para cualquier momento del día.</p>
+                    <div class="product-footer">
+                        <span class="price">$8.500</span>
+                        <button class="add-to-cart" onclick="addToCart()">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <i class="fas fa-heart" style="color: var(--fresa);"></i>
+                </div>
+                <div class="product-info">
+                    <h3>Yogurt de Fresa</h3>
+                    <p>El equilibrio perfecto entre la acidez del yogurt griego y la dulzura natural de las fresas frescas.</p>
+                    <div class="product-footer">
+                        <span class="price">$9.500</span>
+                        <button class="add-to-cart" onclick="addToCart()">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <i class="fas fa-cloud" style="color: var(--mora);"></i>
+                </div>
+                <div class="product-info">
+                    <h3>Yogurt de Mora</h3>
+                    <p>Con moras silvestres seleccionadas. Un explosion de sabor y antioxidantes en cada cucharada.</p>
+                    <div class="product-footer">
+                        <span class="price">$9.500</span>
+                        <button class="add-to-cart" onclick="addToCart()">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <i class="fas fa-lemon" style="color: var(--guanabana);"></i>
+                    <span class="product-badge">Nuevo</span>
+                </div>
+                <div class="product-info">
+                    <h3>Yogurt de Guanábana</h3>
+                    <p>Exótico y refrescante. Combinamos lo mejor del trópico con la tradición del yogurt griego.</p>
+                    <div class="product-footer">
+                        <span class="price">$10.000</span>
+                        <button class="add-to-cart" onclick="addToCart()">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <i class="fas fa-birthday-cake" style="color: #8b4513;"></i>
+                    <span class="product-badge">Especial</span>
+                </div>
+                <div class="product-info">
+                    <h3>Pavé de Yogurt</h3>
+                    <p>Postre artesanal en capas con galletas, yogurt griego y frutas frescas. ¡Una delicia irresistible!</p>
+                    <div class="product-footer">
+                        <span class="price">$15.000</span>
+                        <button class="add-to-cart" onclick="addToCart()">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flavors Section -->
+    <section class="flavors" id="sabores">
+        <div class="section-title fade-in">
+            <h2>Nuestros Sabores</h2>
+            <p>Frutas frescas y naturales en cada presentación</p>
+        </div>
+        
+        <div class="flavor-container">
+            <div class="flavor-card fresa fade-in">
+                <div class="flavor-icon">
+                    <i class="fas fa-apple-alt"></i>
+                </div>
+                <h3>Fresa</h3>
+                <p>Utilizamos fresas cultivadas localmente, seleccionadas en su punto óptimo de maduración para garantizar el mejor sabor y máximo contenido de nutrientes.</p>
+            </div>
+
+            <div class="flavor-card mora fade-in">
+                <div class="flavor-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <h3>Mora</h3>
+                <p>Moras silvestres de origen local, conocidas por su alto contenido de antioxidantes y su sabor intenso y ligeramente ácido que complementa perfectamente el yogurt.</p>
+            </div>
+
+            <div class="flavor-card guanabana fade-in">
+                <div class="flavor-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>Guanábana</h3>
+                <p>La fruta tropical por excelencia. Su pulpa blanca y cremosa aporta una dulzura natural y un aroma inconfundible que transporta a las costas tropicales.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pavé Section -->
+    <section class="pave-section" id="pave">
+        <div class="pave-content">
+            <div class="pave-text fade-in">
+                <h2>Postres de Pavé</h2>
+                <p>El pavé es nuestra especialidad. Una receta familiar que hemos perfeccionado combinando capas de galletas artesanales, nuestro yogurt griego más cremoso y frutas frescas de temporada.</p>
+                
+                <ul class="pave-features">
+                    <li><i class="fas fa-check"></i> Preparado diariamente con ingredientes frescos</li>
+                    <li><i class="fas fa-check"></i> Sin conservantes artificiales</li>
+                    <li><i class="fas fa-check"></i> Opciones de fresa, mora o mixto</li>
+                    <li><i class="fas fa-check"></i> Presentación individual o familiar</li>
+                </ul>
+                
+                <a href="#contacto" class="btn btn-primary">Encargar Ahora</a>
+            </div>
+            <div class="pave-image fade-in">
+                <i class="fas fa-cookie-bite" style="color: var(--accent);"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="nosotros">
+        <div class="about-content fade-in">
+            <h2>Nuestra Historia</h2>
+            <p>Deliyog nació del amor por la alimentación saludable y las recetas tradicionales. Lo que comenzó como un pequeño emprendimiento familiar se ha convertido en una marca reconocida por la calidad y autenticidad de sus productos. Cada envase de yogurt representa nuestro compromiso con la excelencia y el bienestar de nuestros clientes.</p>
+            
+            <div class="values">
+                <div class="value-item">
+                    <i class="fas fa-seedling"></i>
+                    <h3>100% Natural</h3>
+                    <p>Sin aditivos ni conservantes artificiales</p>
+                </div>
+                <div class="value-item">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h3>Artesanal</h3>
+                    <p>Elaborado a mano en pequeños lotes</p>
+                </div>
+                <div class="value-item">
+                    <i class="fas fa-tractor"></i>
+                    <h3>Local</h3>
+                    <p>Apoyamos a productores de la región</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contacto">
+        <div class="contact-content fade-in">
+            <h2>Haz tu Pedido</h2>
+            <p style="margin-bottom: 40px; color: #666;">Escríbenos y te contactaremos para confirmar tu pedido</p>
+            
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('¡Gracias por tu mensaje! Te contactaremos pronto.');">
+                <div class="form-group">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" required placeholder="Tu nombre">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" required placeholder="tu@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" placeholder="Tu número de contacto">
+                </div>
+                
+                <div class="form-group">
+                    <label for="pedido">Tu pedido</label>
+                    <textarea id="pedido" required placeholder="Cuéntanos qué productos deseas y en qué cantidad..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+                    Enviar Pedido
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Deliyog</h3>
+                <p>Yogurt griego artesanal elaborado con pasión y los mejores ingredientes naturales. Cuidamos tu salud y deleitamos tu paladar.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Productos</h3>
+                <p><a href="#">Yogurt Natural</a></p>
+                <p><a href="#">Yogurt de Fresa</a></p>
+                <p><a href="#">Yogurt de Mora</a></p>
+                <p><a href="#">Yogurt de Guanábana</a></p>
+                <p><a href="#">Postres de Pavé</a></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Ciudad, País</p>
+                <p><i class="fas fa-phone"></i> +57 300 123 4567</p>
+                <p><i class="fas fa-envelope"></i> hola@deliyog.com</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Horario</h3>
+                <p>Lunes - Viernes: 8am - 6pm</p>
+                <p>Sábados: 9am - 2pm</p>
+                <p>Domingos: Cerrado</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Deliyog. Todos los derechos reservados. Hecho con <i class="fas fa-heart" style="color: var(--accent);"></i> y mucho yogurt.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Cart functionality
+        let cartCount = 0;
+        function addToCart() {
+            cartCount++;
+            document.querySelector('.cart-count').textContent = cartCount;
+            
+            // Animation feedback
+            const btn = event.currentTarget;
+            btn.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                btn.style.transform = 'scale(1.1)';
+            }, 200);
+        }
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+    </script>
+</body>
+</html>
